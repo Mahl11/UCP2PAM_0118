@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="forest_green">#1B5E20</color>
+    <color name="emerald_primary">#2E7D32</color>
+    <color name="soft_mint">#E8F5E9</color>
+    <color name="amber_accent">#D97706</color>
+    <color name="soft_amber">#FEF3C7</color>
+    <color name="slate_bg">#F4F7F4</color>
+    <color name="dark_surface">#0F1712</color>
+</resources>
