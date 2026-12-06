@@ -11,11 +11,15 @@
    ```sql
    CREATE DATABASE IF NOT EXISTS ternak;
    ```
-2. Install dependensi:
+2. Salin konfigurasi environment dari `.env.example` ke `.env`:
+   ```powershell
+   copy .env.example .env
+   ```
+3. Install dependensi:
    ```bash
    npm install
    ```
-3. Jalankan server pada port `3000` (tabel `Accounts` dan `Hewans` dibuat otomatis oleh `sequelize.sync()`):
+4. Jalankan server pada port `3000` (tabel `Accounts` dan `Hewans` dibuat otomatis oleh `sequelize.sync()`):
    ```bash
    npm start
    ```
