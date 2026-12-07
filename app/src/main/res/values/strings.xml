@@ -39,14 +39,19 @@
 
     <!-- Detail & Form Strings -->
     <string name="detail_judul">Detail Hewan Ternak</string>
+    <string name="detail_jenis_hewan">Jenis Hewan</string>
+    <string name="detail_harga">Harga</string>
+    <string name="detail_tanggal_lahir">Tanggal Lahir</string>
     <string name="form_tambah_judul">Tambah Hewan Ternak</string>
     <string name="form_edit_judul">Ubah Data Ternak</string>
     <string name="label_nama_hewan">Nama Hewan*</string>
-    <string name="label_jenis_hewan">Jenis Hewan* (misal: Sapi, Kambing)</string>
+    <string name="label_jenis_hewan">Jenis Hewan*</string>
+    <string name="hint_jenis_hewan">Misal: Sapi, Kambing, Domba</string>
     <string name="label_tanggal_lahir">Tanggal Lahir (YYYY-MM-DD)</string>
     <string name="label_harga">Harga (Rp)*</string>
     <string name="label_status">Status Ketersediaan*</string>
-    <string name="hint_pilih_tanggal">Ketuk untuk pilih tanggal</string>
+    <string name="hint_pilih_tanggal">YYYY-MM-DD (ketuk ikon kalender)</string>
+    <string name="hint_tanggal_info">Opsional • Ketuk ikon kalender di kiri untuk memilih tanggal</string>
     <string name="status_tersedia">tersedia</string>
     <string name="status_terjual">terjual</string>
     <string name="required_fields">* Kolom wajib diisi</string>

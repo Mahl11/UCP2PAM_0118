@@ -242,7 +242,7 @@ fun HewanDetailScreen(
 
                                 DetailInfoRow(
                                     icon = Icons.Rounded.Category,
-                                    label = stringResource(R.string.label_jenis_hewan),
+                                    label = stringResource(R.string.detail_jenis_hewan),
                                     value = hewan.jenis
                                 )
 
@@ -250,7 +250,7 @@ fun HewanDetailScreen(
 
                                 DetailInfoRow(
                                     icon = Icons.Rounded.Payments,
-                                    label = stringResource(R.string.label_harga),
+                                    label = stringResource(R.string.detail_harga),
                                     value = ValidationUtils.formatRupiah(hewan.harga),
                                     valueColor = MaterialTheme.colorScheme.primary
                                 )
@@ -259,7 +259,7 @@ fun HewanDetailScreen(
 
                                 DetailInfoRow(
                                     icon = Icons.Rounded.CalendarToday,
-                                    label = stringResource(R.string.label_tanggal_lahir),
+                                    label = stringResource(R.string.detail_tanggal_lahir),
                                     value = hewan.tanggalLahir?.takeIf { it.isNotBlank() } ?: "-"
                                 )
                             }

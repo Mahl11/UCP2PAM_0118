@@ -63,6 +63,7 @@ import com.example.ternakku.ui.theme.DeepAmberText
 import com.example.ternakku.ui.theme.DeepMintText
 import com.example.ternakku.ui.theme.SoftAmber
 import com.example.ternakku.ui.theme.SoftMint
+import com.example.ternakku.util.ValidationUtils
 import com.example.ternakku.viewmodel.HewanViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -184,6 +185,7 @@ fun HewanFormScreen(
                             value = formState.jenis,
                             onValueChange = { hewanViewModel.updateFormJenis(it) },
                             label = { Text(text = stringResource(R.string.label_jenis_hewan)) },
+                            placeholder = { Text(text = stringResource(R.string.hint_jenis_hewan)) },
                             leadingIcon = {
                                 Icon(imageVector = Icons.Rounded.Category, contentDescription = null)
                             },
@@ -197,6 +199,10 @@ fun HewanFormScreen(
                             modifier = Modifier.fillMaxWidth()
                         )
 
+                        val hargaPreview = formState.hargaText.toIntOrNull()?.takeIf { it > 0 }?.let {
+                            ValidationUtils.formatRupiah(it)
+                        }
+
                         OutlinedTextField(
                             value = formState.hargaText,
                             onValueChange = { input ->
@@ -208,8 +214,20 @@ fun HewanFormScreen(
                                 Icon(imageVector = Icons.Rounded.Payments, contentDescription = null)
                             },
                             isError = formState.hargaError != null,
-                            supportingText = formState.hargaError?.let { err ->
-                                { Text(text = err) }
+                            supportingText = when {
+                                formState.hargaError != null -> {
+                                    { Text(text = formState.hargaError!!) }
+                                }
+                                hargaPreview != null -> {
+                                    {
+                                        Text(
+                                            text = hargaPreview,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            fontWeight = FontWeight.Medium
+                                        )
+                                    }
+                                }
+                                else -> null
                             },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(
@@ -244,8 +262,10 @@ fun HewanFormScreen(
                                 }
                             },
                             isError = formState.tanggalError != null,
-                            supportingText = formState.tanggalError?.let { err ->
-                                { Text(text = err) }
+                            supportingText = {
+                                Text(
+                                    text = formState.tanggalError ?: stringResource(R.string.hint_tanggal_info)
+                                )
                             },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
