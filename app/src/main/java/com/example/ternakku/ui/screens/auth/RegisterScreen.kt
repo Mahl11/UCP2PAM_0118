@@ -78,8 +78,6 @@ fun RegisterScreen(
 
     LaunchedEffect(uiState) {
         if (uiState is AuthUiState.RegisterSuccess) {
-            val msg = (uiState as AuthUiState.RegisterSuccess).message
-            snackbarHostState.showSnackbar(msg)
             viewModel.resetState()
             onNavigateToLogin()
         }

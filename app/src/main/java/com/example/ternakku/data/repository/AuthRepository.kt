@@ -21,7 +21,7 @@ class AuthRepository(
 
     suspend fun login(email: String, password: String): Result<LoginResponse> {
         return try {
-            val response = apiService.login(LoginRequest(email = email.trim(), password = password))
+            val response = apiService.login(LoginRequest(email = email.trim().lowercase(), password = password))
             val body = response.body()
             if (response.isSuccessful && body != null && !body.token.isNullOrBlank() && body.user != null) {
                 tokenManager.saveSession(

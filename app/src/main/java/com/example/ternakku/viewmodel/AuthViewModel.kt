@@ -97,9 +97,9 @@ class AuthViewModel(
             _uiState.value = AuthUiState.Loading
             authRepository.register(username, email, password)
                 .onSuccess { res ->
-                    _uiState.value = AuthUiState.RegisterSuccess(
-                        res.message ?: "Registrasi berhasil, silakan masuk dengan akun Anda"
-                    )
+                    val successMsg = res.message ?: "Registrasi berhasil, silakan masuk dengan akun Anda"
+                    _sessionNotice.value = successMsg
+                    _uiState.value = AuthUiState.RegisterSuccess(successMsg)
                 }
                 .onFailure { err ->
                     _uiState.value = AuthUiState.Error(err.message ?: "Gagal mendaftar")
