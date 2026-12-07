@@ -39,6 +39,7 @@ class ValidationUtilsTest {
         assertNotNull(ValidationUtils.validateHarga("abc"))
         assertNotNull(ValidationUtils.validateHarga("0"))
         assertNotNull(ValidationUtils.validateHarga("-5000"))
+        assertEquals("Nominal harga terlalu besar", ValidationUtils.validateHarga("9999999999"))
     }
 
     @Test

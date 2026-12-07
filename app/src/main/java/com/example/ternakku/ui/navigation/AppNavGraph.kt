@@ -52,6 +52,7 @@ fun AppNavGraph(
             currentRoute != Screen.Login.route &&
             currentRoute != Screen.Register.route
         ) {
+            hewanViewModel.resetFiltersAndSession()
             navController.navigate(Screen.Login.route) {
                 popUpTo(0) { inclusive = true }
                 launchSingleTop = true
@@ -114,6 +115,7 @@ fun AppNavGraph(
                 },
                 onLogoutConfirm = {
                     authViewModel.logout()
+                    hewanViewModel.resetFiltersAndSession()
                     navController.navigate(Screen.Login.route) {
                         popUpTo(0) { inclusive = true }
                         launchSingleTop = true

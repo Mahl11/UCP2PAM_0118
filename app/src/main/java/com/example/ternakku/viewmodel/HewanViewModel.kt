@@ -283,4 +283,13 @@ class HewanViewModel(
     fun clearSnackbar() {
         _snackbarMessage.value = null
     }
+
+    fun resetFiltersAndSession() {
+        cachedList = emptyList()
+        _searchQuery.value = ""
+        _selectedStatus.value = "Semua"
+        _listUiState.value = HewanListUiState.Loading
+        _snackbarMessage.value = null
+        _hewanToDelete.value = null
+    }
 }

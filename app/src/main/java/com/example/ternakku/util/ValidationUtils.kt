@@ -43,8 +43,10 @@ object ValidationUtils {
     fun validateHarga(hargaText: String): String? {
         val trimmed = hargaText.trim()
         if (trimmed.isBlank()) return "Harga wajib diisi"
-        val value = trimmed.toIntOrNull() ?: return "Harga harus berupa angka bulat"
-        if (value <= 0) return "Harga harus lebih dari 0"
+        if (!trimmed.all { it.isDigit() }) return "Harga harus berupa angka bulat"
+        val longVal = trimmed.toLongOrNull() ?: return "Nominal harga terlalu besar"
+        if (longVal <= 0L) return "Harga harus lebih dari 0"
+        if (longVal > Int.MAX_VALUE) return "Nominal harga terlalu besar"
         return null
     }
 
