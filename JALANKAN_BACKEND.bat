@@ -22,14 +22,21 @@ if not exist "C:\xampp\mysql\bin\mysqld.exe" (
     exit /b 1
 )
 
-start "" /min /D "C:\xampp" "C:\xampp\mysql\bin\mysqld.exe" --defaults-file=mysql\bin\my.ini --standalone
-timeout /t 3 /nobreak >nul
+start "" /min "C:\xampp\mysql\bin\mysqld.exe" --defaults-file="C:\xampp\mysql\bin\my.ini" --standalone
+
+set /a WAIT_COUNT=0
+:TUNGGU_MYSQL
+timeout /t 1 /nobreak >nul
 netstat -ano | findstr ":3306 " | findstr "LISTENING" >nul
-if errorlevel 1 (
-    echo [!] MySQL gagal menyala otomatis. Silakan klik Start MySQL di XAMPP Control Panel.
-    pause
-    exit /b 1
-)
+if not errorlevel 1 goto MYSQL_READY
+set /a WAIT_COUNT+=1
+if %WAIT_COUNT% LSS 15 goto TUNGGU_MYSQL
+
+echo [!] MySQL gagal menyala dalam 15 detik. Silakan cek lewat XAMPP Control Panel.
+pause
+exit /b 1
+
+:MYSQL_READY
 echo [OK] MySQL berhasil dinyalakan di port 3306.
 
 :CEK_DB
