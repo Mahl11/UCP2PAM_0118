@@ -26,7 +26,7 @@ start "" /min "C:\xampp\mysql\bin\mysqld.exe" --defaults-file="C:\xampp\mysql\bi
 
 set /a WAIT_COUNT=0
 :TUNGGU_MYSQL
-timeout /t 1 /nobreak >nul
+ping -n 2 127.0.0.1 >nul
 netstat -ano | findstr ":3306 " | findstr "LISTENING" >nul
 if not errorlevel 1 goto MYSQL_READY
 set /a WAIT_COUNT+=1
