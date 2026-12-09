@@ -28,8 +28,8 @@ import com.example.ternakku.viewmodel.HewanViewModel
 fun AppNavGraph(
     authViewModel: AuthViewModel,
     hewanViewModel: HewanViewModel,
-    navController: NavHostController = rememberNavController(),
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    navController: NavHostController = rememberNavController()
 ) {
     val isLoggedIn by authViewModel.isLoggedIn.collectAsState()
     val username by authViewModel.username.collectAsState()

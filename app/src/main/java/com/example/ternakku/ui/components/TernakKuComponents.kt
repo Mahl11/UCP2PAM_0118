@@ -50,8 +50,8 @@ import com.example.ternakku.ui.theme.SkyTopBlue
  */
 @Composable
 fun FarmMeadowBackground(
-    isLoginSky: Boolean = false,
     modifier: Modifier = Modifier,
+    isLoginSky: Boolean = false,
     content: @Composable BoxScope.() -> Unit
 ) {
     val isDark = isSystemInDarkTheme()
@@ -102,10 +102,10 @@ fun FarmMeadowBackground(
 @Composable
 fun TernakKuHeader(
     title: String,
+    modifier: Modifier = Modifier,
     subtitle: String? = null,
     onNavigateBack: (() -> Unit)? = null,
-    actions: @Composable RowScope.() -> Unit = {},
-    modifier: Modifier = Modifier
+    actions: @Composable RowScope.() -> Unit = {}
 ) {
     val headerShape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
 
