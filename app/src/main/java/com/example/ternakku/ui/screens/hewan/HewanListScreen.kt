@@ -35,23 +35,21 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -70,6 +68,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.ternakku.R
 import com.example.ternakku.data.model.HewanDto
+import com.example.ternakku.ui.components.FarmMeadowBackground
+import com.example.ternakku.ui.components.TernakKuHeader
 import com.example.ternakku.ui.theme.DeepAmberText
 import com.example.ternakku.ui.theme.DeepMintText
 import com.example.ternakku.ui.theme.SoftAmber
@@ -78,7 +78,6 @@ import com.example.ternakku.util.ValidationUtils
 import com.example.ternakku.viewmodel.HewanListUiState
 import com.example.ternakku.viewmodel.HewanViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HewanListScreen(
     username: String,
@@ -112,322 +111,325 @@ fun HewanListScreen(
         }
     }
 
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-        topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text(
-                            text = stringResource(R.string.katalog_judul),
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold
-                        )
-                        if (username.isNotBlank()) {
-                            Text(
-                                text = username,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
+    FarmMeadowBackground(
+        isLoginSky = false,
+        modifier = modifier
+    ) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = Color.Transparent,
+            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+            topBar = {
+                TernakKuHeader(
+                    title = stringResource(R.string.katalog_judul),
+                    subtitle = username.ifBlank { null },
+                    actions = {
+                        IconButton(onClick = { hewanViewModel.loadHewanList() }) {
+                            Icon(
+                                imageVector = Icons.Rounded.Refresh,
+                                contentDescription = stringResource(R.string.btn_muat_ulang),
+                                tint = Color.White
+                            )
+                        }
+                        IconButton(onClick = { showLogoutDialog = true }) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.Logout,
+                                contentDescription = stringResource(R.string.btn_keluar),
+                                tint = Color.White
                             )
                         }
                     }
-                },
-                actions = {
-                    IconButton(onClick = { hewanViewModel.loadHewanList() }) {
-                        Icon(
-                            imageVector = Icons.Rounded.Refresh,
-                            contentDescription = stringResource(R.string.btn_muat_ulang)
-                        )
-                    }
-                    IconButton(onClick = { showLogoutDialog = true }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.Logout,
-                            contentDescription = stringResource(R.string.btn_keluar)
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
-                    actionIconContentColor = MaterialTheme.colorScheme.onPrimary
                 )
-            )
-        },
-        bottomBar = {
-            Surface(
-                shadowElevation = 6.dp,
-                color = MaterialTheme.colorScheme.surface
-            ) {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    Box(
+            },
+            bottomBar = {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .padding(horizontal = paddingMedium, vertical = 14.dp)
+                ) {
+                    Button(
+                        onClick = onAddClick,
+                        shape = RoundedCornerShape(28.dp),
+                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .navigationBarsPadding()
-                            .padding(horizontal = paddingMedium, vertical = 12.dp)
+                            .height(50.dp)
                     ) {
-                        Button(
-                            onClick = onAddClick,
-                            shape = RoundedCornerShape(dimensionResource(R.dimen.button_corner_radius)),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(dimensionResource(R.dimen.button_height))
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Add,
-                                contentDescription = null,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = stringResource(R.string.fab_tambah_ternak),
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.Rounded.Add,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.fab_tambah_ternak),
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
             }
-        }
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .padding(horizontal = paddingMedium)
-        ) {
-            Spacer(modifier = Modifier.height(paddingSmall + 4.dp))
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .padding(horizontal = paddingMedium)
+            ) {
+                Spacer(modifier = Modifier.height(paddingSmall + 4.dp))
 
-            val stats = when (val state = listUiState) {
-                is HewanListUiState.Success -> Triple(state.totalCount, state.tersediaCount, state.terjualCount)
-                is HewanListUiState.Empty -> Triple(state.totalCount, state.tersediaCount, state.terjualCount)
-                else -> null
-            }
+                val stats = when (val state = listUiState) {
+                    is HewanListUiState.Success -> Triple(state.totalCount, state.tersediaCount, state.terjualCount)
+                    is HewanListUiState.Empty -> Triple(state.totalCount, state.tersediaCount, state.terjualCount)
+                    else -> null
+                }
 
-            if (stats != null) {
+                if (stats != null) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(paddingSmall)
+                    ) {
+                        SummaryStatPill(
+                            text = stringResource(R.string.ringkasan_total, stats.first),
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f),
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f)
+                        )
+                        SummaryStatPill(
+                            text = stringResource(R.string.ringkasan_tersedia, stats.second),
+                            containerColor = SoftMint,
+                            contentColor = DeepMintText,
+                            modifier = Modifier.weight(1f)
+                        )
+                        SummaryStatPill(
+                            text = stringResource(R.string.ringkasan_terjual, stats.third),
+                            containerColor = SoftAmber,
+                            contentColor = DeepAmberText,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(paddingSmall + 4.dp))
+                }
+
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { hewanViewModel.onSearchQueryChange(it) },
+                    placeholder = {
+                        Text(
+                            text = stringResource(R.string.katalog_search_placeholder),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Rounded.Search,
+                            contentDescription = null
+                        )
+                    },
+                    trailingIcon = {
+                        if (searchQuery.isNotEmpty()) {
+                            IconButton(onClick = { hewanViewModel.onSearchQueryChange("") }) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Close,
+                                    contentDescription = stringResource(R.string.btn_batal)
+                                )
+                            }
+                        }
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(28.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(paddingSmall))
+
+                val filterOptions = listOf(
+                    "Semua" to stringResource(R.string.filter_semua),
+                    stringResource(R.string.status_tersedia) to stringResource(R.string.filter_tersedia),
+                    stringResource(R.string.status_terjual) to stringResource(R.string.filter_terjual)
+                )
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(paddingSmall)
                 ) {
-                    SummaryStatPill(
-                        text = stringResource(R.string.ringkasan_total, stats.first),
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f)
-                    )
-                    SummaryStatPill(
-                        text = stringResource(R.string.ringkasan_tersedia, stats.second),
-                        containerColor = SoftMint,
-                        contentColor = DeepMintText,
-                        modifier = Modifier.weight(1f)
-                    )
-                    SummaryStatPill(
-                        text = stringResource(R.string.ringkasan_terjual, stats.third),
-                        containerColor = SoftAmber,
-                        contentColor = DeepAmberText,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-                Spacer(modifier = Modifier.height(paddingSmall + 4.dp))
-            }
+                    val tersediaKey = stringResource(R.string.status_tersedia)
+                    val terjualKey = stringResource(R.string.status_terjual)
 
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = { hewanViewModel.onSearchQueryChange(it) },
-                placeholder = {
-                    Text(
-                        text = stringResource(R.string.katalog_search_placeholder),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                },
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Rounded.Search,
-                        contentDescription = null
-                    )
-                },
-                trailingIcon = {
-                    if (searchQuery.isNotEmpty()) {
-                        IconButton(onClick = { hewanViewModel.onSearchQueryChange("") }) {
-                            Icon(
-                                imageVector = Icons.Rounded.Close,
-                                contentDescription = stringResource(R.string.btn_batal)
-                            )
+                    filterOptions.forEach { (key, label) ->
+                        val selected = selectedStatus.equals(key, ignoreCase = true)
+                        val (selBg, selFg) = when {
+                            key.equals(tersediaKey, ignoreCase = true) -> SoftMint to DeepMintText
+                            key.equals(terjualKey, ignoreCase = true) -> SoftAmber to DeepAmberText
+                            else -> MaterialTheme.colorScheme.primary to MaterialTheme.colorScheme.onPrimary
                         }
-                    }
-                },
-                singleLine = true,
-                shape = RoundedCornerShape(dimensionResource(R.dimen.input_corner_radius)),
-                modifier = Modifier.fillMaxWidth()
-            )
 
-            Spacer(modifier = Modifier.height(paddingSmall))
-
-            val filterOptions = listOf(
-                "Semua" to stringResource(R.string.filter_semua),
-                stringResource(R.string.status_tersedia) to stringResource(R.string.filter_tersedia),
-                stringResource(R.string.status_terjual) to stringResource(R.string.filter_terjual)
-            )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(paddingSmall)
-            ) {
-                val tersediaKey = stringResource(R.string.status_tersedia)
-                val terjualKey = stringResource(R.string.status_terjual)
-
-                filterOptions.forEach { (key, label) ->
-                    val selected = selectedStatus.equals(key, ignoreCase = true)
-                    val (selBg, selFg) = when {
-                        key.equals(tersediaKey, ignoreCase = true) -> SoftMint to DeepMintText
-                        key.equals(terjualKey, ignoreCase = true) -> SoftAmber to DeepAmberText
-                        else -> MaterialTheme.colorScheme.primary to MaterialTheme.colorScheme.onPrimary
-                    }
-
-                    FilterChip(
-                        selected = selected,
-                        onClick = { hewanViewModel.onStatusFilterChange(key) },
-                        label = {
-                            Text(
-                                text = label,
-                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
-                            )
-                        },
-                        leadingIcon = if (selected) {
-                            {
-                                Icon(
-                                    imageVector = Icons.Rounded.Check,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
+                        FilterChip(
+                            selected = selected,
+                            onClick = { hewanViewModel.onStatusFilterChange(key) },
+                            shape = RoundedCornerShape(50),
+                            label = {
+                                Text(
+                                    text = label,
+                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
                                 )
-                            }
-                        } else {
-                            null
-                        },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = selBg,
-                            selectedLabelColor = selFg,
-                            selectedLeadingIconColor = selFg
-                        )
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(paddingSmall))
-
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-            ) {
-                when (val state = listUiState) {
-                    is HewanListUiState.Loading -> {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            CircularProgressIndicator()
-                        }
-                    }
-
-                    is HewanListUiState.Error -> {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Card(
-                                shape = RoundedCornerShape(dimensionResource(R.dimen.card_corner_radius)),
-                                colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.errorContainer
-                                ),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(paddingMedium),
-                                    horizontalAlignment = Alignment.CenterHorizontally
-                                ) {
+                            },
+                            leadingIcon = if (selected) {
+                                {
                                     Icon(
-                                        imageVector = Icons.Rounded.ErrorOutline,
+                                        imageVector = Icons.Rounded.Check,
                                         contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.error,
-                                        modifier = Modifier.size(40.dp)
+                                        modifier = Modifier.size(16.dp)
                                     )
-                                    Spacer(modifier = Modifier.height(paddingSmall))
-                                    Text(
-                                        text = state.message,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onErrorContainer,
-                                        textAlign = TextAlign.Center
-                                    )
-                                    Spacer(modifier = Modifier.height(paddingMedium))
-                                    Button(
-                                        onClick = { hewanViewModel.loadHewanList() },
-                                        colors = ButtonDefaults.buttonColors(
-                                            containerColor = MaterialTheme.colorScheme.error,
-                                            contentColor = Color.White
-                                        )
+                                }
+                            } else {
+                                null
+                            },
+                            colors = FilterChipDefaults.filterChipColors(
+                                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+                                selectedContainerColor = selBg,
+                                selectedLabelColor = selFg,
+                                selectedLeadingIconColor = selFg
+                            ),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = selected,
+                                borderColor = MaterialTheme.colorScheme.outlineVariant
+                            )
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(paddingSmall))
+
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                ) {
+                    when (val state = listUiState) {
+                        is HewanListUiState.Loading -> {
+                            Box(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator()
+                            }
+                        }
+
+                        is HewanListUiState.Error -> {
+                            Box(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Card(
+                                    shape = RoundedCornerShape(18.dp),
+                                    colors = CardDefaults.cardColors(
+                                        containerColor = MaterialTheme.colorScheme.errorContainer
+                                    ),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(paddingMedium),
+                                        horizontalAlignment = Alignment.CenterHorizontally
                                     ) {
-                                        Text(text = stringResource(R.string.btn_coba_lagi))
+                                        Icon(
+                                            imageVector = Icons.Rounded.ErrorOutline,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.error,
+                                            modifier = Modifier.size(40.dp)
+                                        )
+                                        Spacer(modifier = Modifier.height(paddingSmall))
+                                        Text(
+                                            text = state.message,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onErrorContainer,
+                                            textAlign = TextAlign.Center
+                                        )
+                                        Spacer(modifier = Modifier.height(paddingMedium))
+                                        Button(
+                                            onClick = { hewanViewModel.loadHewanList() },
+                                            colors = ButtonDefaults.buttonColors(
+                                                containerColor = MaterialTheme.colorScheme.error,
+                                                contentColor = Color.White
+                                            )
+                                        ) {
+                                            Text(text = stringResource(R.string.btn_coba_lagi))
+                                        }
                                     }
                                 }
                             }
                         }
-                    }
 
-                    is HewanListUiState.Empty -> {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                modifier = Modifier.padding(paddingMedium)
+                        is HewanListUiState.Empty -> {
+                            Box(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center
                             ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Pets,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
-                                    modifier = Modifier.size(56.dp)
-                                )
-                                Spacer(modifier = Modifier.height(paddingSmall))
-                                Text(
-                                    text = stringResource(
-                                        if (state.isFiltered) R.string.empty_search_judul else R.string.empty_ternak_judul
+                                Card(
+                                    shape = RoundedCornerShape(18.dp),
+                                    colors = CardDefaults.cardColors(
+                                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)
                                     ),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.SemiBold,
-                                    textAlign = TextAlign.Center
-                                )
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = stringResource(
-                                        if (state.isFiltered) R.string.empty_search_desc else R.string.empty_ternak_desc
-                                    ),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    textAlign = TextAlign.Center
-                                )
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                                ) {
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        modifier = Modifier.padding(24.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Pets,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
+                                            modifier = Modifier.size(52.dp)
+                                        )
+                                        Spacer(modifier = Modifier.height(paddingSmall))
+                                        Text(
+                                            text = stringResource(
+                                                if (state.isFiltered) R.string.empty_search_judul else R.string.empty_ternak_judul
+                                            ),
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.SemiBold,
+                                            textAlign = TextAlign.Center
+                                        )
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                        Text(
+                                            text = stringResource(
+                                                if (state.isFiltered) R.string.empty_search_desc else R.string.empty_ternak_desc
+                                            ),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            textAlign = TextAlign.Center
+                                        )
+                                    }
+                                }
                             }
                         }
-                    }
 
-                    is HewanListUiState.Success -> {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            items(
-                                items = state.items,
-                                key = { it.id }
-                            ) { hewan ->
-                                HewanCardItem(
-                                    hewan = hewan,
-                                    onCardClick = { onItemClick(hewan.id) },
-                                    onEditClick = { onEditClick(hewan.id) },
-                                    onDeleteClick = { hewanViewModel.requestDelete(hewan) }
-                                )
+                        is HewanListUiState.Success -> {
+                            LazyColumn(
+                                modifier = Modifier.fillMaxSize(),
+                                contentPadding = PaddingValues(top = 4.dp, bottom = 12.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                items(
+                                    items = state.items,
+                                    key = { it.id }
+                                ) { hewan ->
+                                    HewanCardItem(
+                                        hewan = hewan,
+                                        onCardClick = { onItemClick(hewan.id) },
+                                        onEditClick = { onEditClick(hewan.id) },
+                                        onDeleteClick = { hewanViewModel.requestDelete(hewan) }
+                                    )
+                                }
                             }
                         }
                     }
@@ -497,18 +499,18 @@ private fun SummaryStatPill(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(14.dp),
         color = containerColor
     ) {
         Text(
             text = text,
             color = contentColor,
             style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 9.dp)
         )
     }
 }
@@ -528,12 +530,12 @@ private fun HewanCardItem(
     Card(
         onClick = onCardClick,
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.card_corner_radius)),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f)
         ),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
             modifier = Modifier
@@ -575,7 +577,7 @@ private fun HewanCardItem(
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = badgeText,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
                     )
                 }
             }
@@ -621,6 +623,10 @@ private fun HewanCardItem(
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }
+                    VerticalDivider(
+                        modifier = Modifier.height(22.dp),
+                        color = MaterialTheme.colorScheme.outlineVariant
+                    )
                     IconButton(onClick = onDeleteClick) {
                         Icon(
                             imageVector = Icons.Rounded.DeleteOutline,
